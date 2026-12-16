@@ -1,62 +1,105 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>13 Cards Club</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #10251c;
-            color: white;
-            text-align: center;
-        }
-        header {
-            background: #174b32;
-            padding: 25px;
-        }
-        h1 {
-            color: gold;
-            font-size: 32px;
-        }
-        .container {
-            padding: 25px;
-        }
-        .card {
-            background: white;
-            color: #174b32;
-            display: inline-block;
-            padding: 25px;
-            margin: 8px;
-            border-radius: 12px;
-            font-size: 28px;
-        }
-        button {
-            background: gold;
-            color: #10251c;
-            padding: 14px 30px;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 Cards Club - MGP SK</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #073b2b;
+  color: white;
+  text-align: center;
+}
+.container {
+  padding: 25px 12px;
+}
+h1 { color: gold; }
+button {
+  padding: 14px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 10px;
+  background: gold;
+  font-size: 17px;
+  font-weight: bold;
+}
+#game { display: none; }
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.card {
+  background: white;
+  color: black;
+  width: 48px;
+  height: 70px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+}
+.red { color: red; }
+</style>
 </head>
 <body>
-    <header>
-        <h1>13 CARDS CLUB</h1>
-        <p>Welcome to MGP SK</p>
-    </header>
-    <div class="container">
-        <h2>Welcome Players!</h2>
-        <div class="card">A ♥</div>
-        <div class="card">K ♠</div>
-        <div class="card">Q ♦</div>
-        <p>13 Cards Club - Demo Version</p>
-        <button onclick="alert('Welcome to 13 Cards Club!')">
-            ENTER CLUB
-        </button>
-    </div>
+<div class="container">
+<h1>♠ 13 CARDS CLUB ♥</h1>
+<h3>MGP SK</h3>
+<p>Free Entertainment Card Game</p>
+
+<div id="welcome">
+  <h2>Welcome to 13 Card Club</h2>
+  <button onclick="startGame()">ENTER CLUB</button>
+</div>
+
+<div id="game">
+  <h2>Your 13 Cards</h2>
+  <div class="cards" id="cards"></div>
+  <button onclick="startGame()">NEW GAME</button>
+  <button onclick="goHome()">HOME</button>
+</div>
+</div>
+
+<script>
+function startGame() {
+  document.getElementById("welcome").style.display="none";
+  document.getElementById("game").style.display="block";
+
+  const suits = ["♠","♥","♦","♣"];
+  const ranks = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+  let deck = [];
+
+  suits.forEach(suit => {
+    ranks.forEach(rank => {
+      deck.push({rank, suit});
+    });
+  });
+
+  deck.sort(() => Math.random() - 0.5);
+
+  const hand = deck.slice(0,13);
+  const area = document.getElementById("cards");
+  area.innerHTML="";
+
+  hand.forEach(card => {
+    let div=document.createElement("div");
+    div.className="card";
+    if(card.suit==="♥" || card.suit==="♦") div.classList.add("red");
+    div.textContent=card.rank+card.suit;
+    area.appendChild(div);
+  });
+}
+
+function goHome() {
+  document.getElementById("game").style.display="none";
+  document.getElementById("welcome").style.display="block";
+}
+</script>
 </body>
 </html>
-
